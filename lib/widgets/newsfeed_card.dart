@@ -26,67 +26,64 @@ class NewsfeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenUtil1Sp = 10.sp;
-    final screenUtilWidth = 10.w;
-    final screenUtilFontUserNameSize = 15.sp;
-    final screenUtilIconSize = 15.sp;
-
     return Card(
-      margin: EdgeInsets.all(screenUtil1Sp),
+      color: Colors.white,
+      margin: EdgeInsets.all(10.w),
       child: Padding(
-        padding: EdgeInsets.all(screenUtil1Sp),
+        padding: EdgeInsets.all(10.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // User information
+            // User Information
             Row(
               children: [
                 CircleAvatar(
                   radius: 20.r,
                   backgroundImage: AssetImage(avatarImage),
                 ),
-                SizedBox(width: screenUtilWidth),
 
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: 12.sp,
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: 3.w),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: screenUtilIconSize,
-                        ),
-                      ],
-                    ),
-                  ],
+                SizedBox(width: 10.w),
+
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: userName,
+                        fontSize: 15.sp,
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+
+                      Row(
+                        children: [
+                          CustomText(
+                            text: date,
+                            fontSize: 12.sp,
+                            color: Colors.grey,
+                          ),
+
+                          SizedBox(width: 3.w),
+
+                          Icon(Icons.public, color: Colors.grey, size: 15.sp),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
 
-                const Spacer(),
                 const Icon(Icons.more_horiz),
               ],
             ),
 
-            SizedBox(height: 5.h),
+            SizedBox(height: 8.h),
 
-            // Post content
+            // Post Content
             CustomText(text: postContent, fontSize: 12.sp, color: Colors.black),
 
-            SizedBox(height: 5.h),
+            SizedBox(height: 8.h),
 
-            // Dynamic post image
+            // Optional Post Image
             if (hasImage == true && postImage != null)
               ClipRRect(
                 borderRadius: BorderRadius.circular(5.r),
@@ -94,12 +91,25 @@ class NewsfeedCard extends StatelessWidget {
                   postImage!,
                   width: double.infinity,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: double.infinity,
+                      height: 180.h,
+                      color: Colors.grey[200],
+                      alignment: Alignment.center,
+                      child: const Icon(
+                        Icons.broken_image_outlined,
+                        size: 40,
+                        color: Colors.grey,
+                      ),
+                    );
+                  },
                 ),
               ),
 
-            // Number of likes
+            // Number of Likes
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 5.h),
+              padding: EdgeInsets.symmetric(vertical: 8.h),
               child: CustomText(
                 text: '${numOfLikes ?? 0} Likes',
                 fontSize: 12.sp,
@@ -109,7 +119,7 @@ class NewsfeedCard extends StatelessWidget {
 
             const Divider(height: 1),
 
-            // Like, Comment, Share buttons
+            // Like, Comment, Share
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -153,31 +163,36 @@ class NewsfeedCard extends StatelessWidget {
 
             const Divider(height: 1),
 
-            // Comment input
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 15.r,
-                  backgroundImage: AssetImage(avatarImage),
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.only(left: 10.w),
-                    alignment: Alignment.centerLeft,
-                    height: 25.h,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                    ),
-                    child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: 11.sp,
-                      color: Colors.grey,
+            // Comment Input
+            Padding(
+              padding: EdgeInsets.only(top: 8.h),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 15.r,
+                    backgroundImage: AssetImage(avatarImage),
+                  ),
+
+                  SizedBox(width: 10.w),
+
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.only(left: 10.w),
+                      alignment: Alignment.centerLeft,
+                      height: 30.h,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[200],
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: CustomText(
+                        text: 'Write a comment...',
+                        fontSize: 11.sp,
+                        color: Colors.grey,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
