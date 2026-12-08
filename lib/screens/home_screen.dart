@@ -6,6 +6,7 @@ import '../widgets/custom_text.dart';
 
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -47,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

@@ -24,6 +24,75 @@ class NewsfeedCard extends StatelessWidget {
     this.postImage,
   });
 
+  ImageProvider? _getImageProvider(String image) {
+    if (image.trim().isEmpty) return null;
+
+    if (image.startsWith('http://') || image.startsWith('https://')) {
+      return NetworkImage(image);
+    }
+
+    return AssetImage(image);
+  }
+
+  Widget _buildAvatar(String image, double radius) {
+    final imageProvider = _getImageProvider(image);
+
+    if (imageProvider == null) {
+      return CircleAvatar(
+        radius: radius,
+        backgroundColor: Colors.grey[300],
+        child: Icon(Icons.person, color: Colors.grey[700]),
+      );
+    }
+
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: Colors.grey[300],
+      child: ClipOval(
+        child: Image(
+          image: imageProvider,
+          width: radius * 2,
+          height: radius * 2,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return Icon(Icons.person, color: Colors.grey[700]);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPostImage(String image) {
+    final imageProvider = _getImageProvider(image);
+
+    if (imageProvider == null) {
+      return _postImageFallback();
+    }
+
+    return Image(
+      image: imageProvider,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return _postImageFallback();
+      },
+    );
+  }
+
+  Widget _postImageFallback() {
+    return Container(
+      width: double.infinity,
+      height: 180.h,
+      color: Colors.grey[200],
+      alignment: Alignment.center,
+      child: const Icon(
+        Icons.broken_image_outlined,
+        size: 40,
+        color: Colors.grey,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -34,16 +103,10 @@ class NewsfeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // User Information
             Row(
               children: [
-                CircleAvatar(
-                  radius: 20.r,
-                  backgroundImage: AssetImage(avatarImage),
-                ),
-
+                _buildAvatar(avatarImage, 20.r),
                 SizedBox(width: 10.w),
-
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,7 +117,6 @@ class NewsfeedCard extends StatelessWidget {
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
                       ),
-
                       Row(
                         children: [
                           CustomText(
@@ -62,52 +124,26 @@ class NewsfeedCard extends StatelessWidget {
                             fontSize: 12.sp,
                             color: Colors.grey,
                           ),
-
                           SizedBox(width: 3.w),
-
                           Icon(Icons.public, color: Colors.grey, size: 15.sp),
                         ],
                       ),
                     ],
                   ),
                 ),
-
                 const Icon(Icons.more_horiz),
               ],
             ),
-
             SizedBox(height: 8.h),
-
-            // Post Content
             CustomText(text: postContent, fontSize: 12.sp, color: Colors.black),
-
             SizedBox(height: 8.h),
 
-            // Optional Post Image
-            if (hasImage == true && postImage != null)
+            if (hasImage == true)
               ClipRRect(
                 borderRadius: BorderRadius.circular(5.r),
-                child: Image.asset(
-                  postImage!,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: double.infinity,
-                      height: 180.h,
-                      color: Colors.grey[200],
-                      alignment: Alignment.center,
-                      child: const Icon(
-                        Icons.broken_image_outlined,
-                        size: 40,
-                        color: Colors.grey,
-                      ),
-                    );
-                  },
-                ),
+                child: _buildPostImage(postImage ?? ''),
               ),
 
-            // Number of Likes
             Padding(
               padding: EdgeInsets.symmetric(vertical: 8.h),
               child: CustomText(
@@ -116,10 +152,7 @@ class NewsfeedCard extends StatelessWidget {
                 color: Colors.grey,
               ),
             ),
-
             const Divider(height: 1),
-
-            // Like, Comment, Share
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -135,7 +168,6 @@ class NewsfeedCard extends StatelessWidget {
                     color: fbDarkPrimary,
                   ),
                 ),
-
                 TextButton.icon(
                   onPressed: () {},
                   icon: const Icon(
@@ -148,7 +180,6 @@ class NewsfeedCard extends StatelessWidget {
                     color: fbDarkPrimary,
                   ),
                 ),
-
                 TextButton.icon(
                   onPressed: () {},
                   icon: const Icon(Icons.share_outlined, color: fbDarkPrimary),
@@ -160,21 +191,13 @@ class NewsfeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             const Divider(height: 1),
-
-            // Comment Input
             Padding(
               padding: EdgeInsets.only(top: 8.h),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 15.r,
-                    backgroundImage: AssetImage(avatarImage),
-                  ),
-
+                  _buildAvatar(avatarImage, 15.r),
                   SizedBox(width: 10.w),
-
                   Expanded(
                     child: Container(
                       padding: EdgeInsets.only(left: 10.w),

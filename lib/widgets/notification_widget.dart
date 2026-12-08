@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'custom_text.dart';
 import '../constant.dart';
+import 'custom_text.dart';
 
 class NotificationWidget extends StatelessWidget {
   const NotificationWidget({
@@ -10,11 +10,57 @@ class NotificationWidget extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
+    this.avatarImage = '',
   });
 
   final String name;
   final String post;
   final String description;
+  final String avatarImage;
+
+  ImageProvider? _getImageProvider() {
+    final image = avatarImage.trim();
+
+    if (image.isEmpty) return null;
+
+    if (image.startsWith('http://') || image.startsWith('https://')) {
+      return NetworkImage(image);
+    }
+
+    return AssetImage(image);
+  }
+
+  Widget _fallbackAvatar() {
+    return CircleAvatar(
+      radius: 22.r,
+      backgroundColor: Colors.grey[300],
+      child: Icon(Icons.person, size: 25.sp, color: fbDarkPrimary),
+    );
+  }
+
+  Widget _buildAvatar() {
+    final imageProvider = _getImageProvider();
+
+    if (imageProvider == null) {
+      return _fallbackAvatar();
+    }
+
+    return CircleAvatar(
+      radius: 22.r,
+      backgroundColor: Colors.grey[300],
+      child: ClipOval(
+        child: Image(
+          image: imageProvider,
+          width: 44.r,
+          height: 44.r,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return Icon(Icons.person, size: 25.sp, color: fbDarkPrimary);
+          },
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +70,8 @@ class NotificationWidget extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(Icons.person, size: 25.sp, color: fbDarkPrimary),
-
+          _buildAvatar(),
           SizedBox(width: 10.w),
-
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,13 +82,11 @@ class NotificationWidget extends StatelessWidget {
                   color: Colors.black,
                   fontWeight: FontWeight.w800,
                 ),
-
                 CustomText(
                   text: 'Post: $post',
                   fontSize: 12.sp,
                   color: Colors.black,
                 ),
-
                 CustomText(
                   text: description,
                   fontSize: 11.sp,
@@ -54,7 +96,6 @@ class NotificationWidget extends StatelessWidget {
               ],
             ),
           ),
-
           Icon(Icons.more_horiz, color: fbDarkPrimary, size: 20.sp),
         ],
       ),
