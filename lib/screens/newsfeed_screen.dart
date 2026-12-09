@@ -73,7 +73,7 @@ class NewsfeedScreen extends StatelessWidget {
                 'A true hero always stands up for those who need help!',
             date: 'October 16',
             numOfLikes: 520,
-            hasImage: true,
+            hasImage: false,
             avatarImage: 'assets/images/darna_avatar.jpg',
           ),
 
@@ -84,7 +84,7 @@ class NewsfeedScreen extends StatelessWidget {
                 'Strength is not just about muscles. It is also about courage!',
             date: 'October 17',
             numOfLikes: 275,
-            hasImage: true,
+            hasImage: false,
             avatarImage: 'assets/images/captain_barbell_avatar.jpg',
           ),
 
@@ -95,7 +95,7 @@ class NewsfeedScreen extends StatelessWidget {
                 'Protecting the innocent is my greatest responsibility.',
             date: 'October 18',
             numOfLikes: 390,
-            hasImage: true,
+            hasImage: false,
             avatarImage: 'assets/images/panday_avatar.jpg',
           ),
 
@@ -106,7 +106,7 @@ class NewsfeedScreen extends StatelessWidget {
                 'Courage and faith can help us overcome even the darkest challenges!',
             date: 'October 19',
             numOfLikes: 180,
-            hasImage: true,
+            hasImage: false,
             avatarImage: 'assets/images/pedro_penduko_avatar.jpg',
           ),
 

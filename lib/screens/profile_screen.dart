@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constant.dart';
 import '../widgets/custom_text.dart';
 import '../widgets/custom_button.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 import '../widgets/custom_info.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -246,31 +246,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _posts() {
     return Column(
       children: [
-        NewsfeedCard(
+        PostCard(
           userName: 'Andrei Jefferson Aseron',
           postContent: 'Lf foodtrip around Makati.',
           date: 'Today at 10:30 AM',
           numOfLikes: 1200,
           avatarImage: localProfileImage,
-          hasImage: false,
         ),
 
-        NewsfeedCard(
+        PostCard(
           userName: 'Andrei Jefferson Aseron',
           postContent: 'Gusto ko na mag bakasyon.',
           date: 'Yesterday at 3:45 PM',
           numOfLikes: 850,
           avatarImage: localProfileImage,
-          hasImage: false,
         ),
 
-        NewsfeedCard(
+        PostCard(
           userName: 'Andrei Jefferson Aseron',
           postContent: 'Lf studio na quality yung sound system.',
           date: '2 days ago at 1:15 PM',
           numOfLikes: 950,
           avatarImage: localProfileImage,
-          hasImage: false,
         ),
       ],
     );
@@ -287,6 +284,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           icon: Icons.work,
           iconColor: Colors.blue[700]!,
           backgroundColor: Colors.blue[50]!,
+          atProfiles: true,
         ),
 
         CustomInfo(
@@ -296,6 +294,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           icon: Icons.school,
           iconColor: Colors.orange[800]!,
           backgroundColor: Colors.orange[50]!,
+          atProfiles: true,
         ),
 
         CustomInfo(
@@ -305,6 +304,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           icon: Icons.music_note,
           iconColor: Colors.purple[700]!,
           backgroundColor: Colors.purple[50]!,
+          atProfiles: true,
         ),
       ],
     );
